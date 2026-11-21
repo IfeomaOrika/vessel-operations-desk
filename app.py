@@ -147,10 +147,10 @@ websocket_regions = pd.read_sql_query("""
 conn.close()
 
 st.caption("Total observations by collection method")
-st.dataframe(methods, hide_index=True, use_container_width=True)
+st.dataframe(methods, hide_index=True, width="stretch")
 
 st.caption("WebSocket observations by region")
-st.dataframe(websocket_regions, hide_index=True, use_container_width=True)
+st.dataframe(websocket_regions, hide_index=True, width="stretch")
 
 st.subheader("Regional Fleet Overview")
 
@@ -351,7 +351,7 @@ display_columns = [
 
 st.dataframe(
     filtered[display_columns],
-    use_container_width=True,
+    width="stretch",
     hide_index=True
 )
 
@@ -574,7 +574,7 @@ else:
         st.dataframe(
             history,
             hide_index=True,
-            use_container_width=True
+            width="stretch"
         )
         st.caption("These are recorded AIS reports, not a prediction of the vessel's route.")
     else:
@@ -661,7 +661,7 @@ else:
 
     st.dataframe(
         event_view[available_columns],
-        use_container_width=True,
+        width="stretch",
         hide_index=True
     )
 
