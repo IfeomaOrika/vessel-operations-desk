@@ -41,6 +41,39 @@ POSITION_TYPES = {
 def setup_database():
     with sqlite3.connect(DATABASE) as db:
         db.execute("""
+            CREATE TABLE IF NOT EXISTS observations (
+                id INTEGER PRIMARY KEY AUTOINCREMENT,
+                region TEXT NOT NULL,
+                mmsi TEXT,
+                vessel_name TEXT,
+                longitude REAL,
+                latitude REAL,
+                speed REAL,
+                course REAL,
+                heading REAL,
+                navigation_status INTEGER,
+                destination TEXT,
+                observed_at TEXT,
+                source TEXT,
+                collected_at TEXT NOT NULL,
+                dedup_key TEXT NOT NULL,
+                raw_json TEXT NOT NULL,
+                collection_method TEXT,
+                UNIQUE(region, dedup_key)
+            )
+        """)
+
+        columns = {
+            row[1] for row in db.execute(
+                "PRAGMA table_info(observations)"
+            )
+        }
+        if "collection_method" not in columns:
+            db.execute(
+                "ALTER TABLE observations ADD COLUMN collection_method TEXT"
+            )
+
+        db.execute("""
             CREATE TABLE IF NOT EXISTS vessel_static_data (
                 region TEXT,
                 mmsi TEXT,
@@ -162,7 +195,7 @@ async def main():
     received = 0
 
     print("Connecting to Open Waters...")
-    print("Region: English Channel")
+    print("Regions: " + ", ".join(REGIONS.keys()))
     print("Press Ctrl+C to stop.\n")
 
     try:
@@ -201,4 +234,7 @@ async def main():
 
 
 if __name__ == "__main__":
-    asyncio.run(main())
+    try:
+        asyncio.run(main())
+    except KeyboardInterrupt:
+        pass

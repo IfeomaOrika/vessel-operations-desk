@@ -34,9 +34,21 @@ def create_database():
                 collected_at TEXT NOT NULL,
                 dedup_key TEXT NOT NULL,
                 raw_json TEXT NOT NULL,
+                collection_method TEXT,
                 UNIQUE(region, dedup_key)
             )
         """)
+
+        columns = {
+            row[1] for row in db.execute(
+                "PRAGMA table_info(observations)"
+            )
+        }
+        if "collection_method" not in columns:
+            db.execute(
+                "ALTER TABLE observations ADD COLUMN collection_method TEXT"
+            )
+
 
 def collect_region(name, bbox):
     params = urllib.parse.urlencode({
