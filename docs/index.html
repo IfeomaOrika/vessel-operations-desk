@@ -151,7 +151,7 @@ footer .proj a{text-decoration:none}
       <li>A movement line joins recorded positions. It is not a verified route.</li>
       <li>A status change is an AIS-derived event, not a confirmed port call or incident.</li>
       <li>This is a monitoring prototype, not a certified vessel traffic system.</li>
-      <li>Position data: Open Waters AIS, CC0-1.0. Map tiles © OpenStreetMap contributors, © CARTO.</li>
+      <li>Position data: Open Waters AIS, CC0-1.0. Map tiles © OpenStreetMap contributors.</li>
     </ul>
   </div>
 </section>
@@ -186,7 +186,7 @@ fetch('data.json').then(r=>r.json()).then(d=>{
   // map
   const map=L.map('map',{preferCanvas:true,worldCopyJump:true});
   const dark=matchMedia('(prefers-color-scheme: dark)').matches;
-  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`,{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:18}).addTo(map);
+  L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',maxZoom:18}).addTo(map);
   d.positions.forEach(p=>{const c=cat(p.nav);L.circleMarker([p.lat,p.lon],{radius:4.5,weight:1,color:css(c[2]),fillColor:css(c[2]),fillOpacity:.75})
     .bindPopup(`<b>${esc(p.name||'Unnamed vessel')}</b><br>MMSI ${esc(p.mmsi)}${p.imo?' · IMO '+esc(p.imo):''}<br>${esc(p.nav)}${p.sog!=null?' · '+p.sog+' kn':''}<br>${p.dest?'Destination: '+esc(p.dest)+'<br>':''}${p.type?esc(p.type)+'<br>':''}<span style="color:#888">${esc(p.t)} · ${esc(p.region)}</span>`).addTo(map)});
   const btns=document.getElementById('region-btns');
