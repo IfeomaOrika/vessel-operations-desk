@@ -1,5 +1,7 @@
 # Vessel Operations Desk
 
+**Live page:** [ifeomaorika.github.io/vessel-operations-desk](https://ifeomaorika.github.io/vessel-operations-desk/) · **Live app:** [vessel-operations-desk.streamlit.app](https://vessel-operations-desk.streamlit.app) (frozen sample of real AIS data)
+
 An AIS-powered vessel monitoring and operational intelligence prototype built with Python, Streamlit, SQLite and PyDeck.
 
 ## Features
@@ -36,7 +38,7 @@ Requirements: Python, Git and an internet connection.
 
 Clone the repository:
 
-    git clone https://github.com/YOUR-USERNAME/vessel-operations-desk.git
+    git clone https://github.com/IfeomaOrika/vessel-operations-desk.git
     cd vessel-operations-desk
 
 Create a virtual environment:
