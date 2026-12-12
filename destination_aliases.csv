@@ -1,0 +1,51 @@
+alias,unlocode,reason
+IJMUIDEN,NLIJM,Official location name includes IJmuiden/Velsen
+WAALHAVEN,NLRTM,Official Dutch harbour reference identifies Waalhaven in Rotterdam under NLRTM
+BATAM,IDBTM,UN/LOCODE identifies Batam Island as a port; IDBTH has no port function
+ROTTERDAM WAALHAVEN,NLRTM,Waalhaven is identified in Rotterdam; mapped to parent port
+ROTTERDAM 7E PETROHA,NLRTM,7e Petroleumhaven is identified in Rotterdam; mapped to parent port
+ROTTERDAM 7E PETROH,NLRTM,7e Petroleumhaven is identified in Rotterdam; mapped to parent port
+ROTTERDAM 3E PETROHA,NLRTM,3e Petroleumhaven is identified in Rotterdam; mapped to parent port
+ROTTERDAM 3E PETROH,NLRTM,3e Petroleumhaven is identified in Rotterdam; mapped to parent port
+ROTTERDAM 2E PETROHA,NLRTM,2e Petroleumhaven is identified in Rotterdam; mapped to parent port
+ROTTERDAM 1E PETROHA,NLRTM,1e Petroleumhaven is identified in Rotterdam; mapped to parent port
+ROTTERDAM CALANDKANA,NLRTM,Calandkanaal is identified within Rotterdam port; mapped to parent port
+ROTTERDAM CALANDKAN,NLRTM,Calandkanaal is identified within Rotterdam port; mapped to parent port
+AMSTERDAM JAN VAN RI,NLAMS,Jan van Riebeeckhaven is identified in Amsterdam; mapped to parent port
+AMSTERDAM AMERIKAHAV,NLAMS,Amerikahaven is identified in Amsterdam; mapped to parent port
+AMSTERDAM AFRIKAHAVE,NLAMS,Afrikahaven is identified in Amsterdam; mapped to parent port
+AMSTERDAM AFRIKAHAV,NLAMS,Afrikahaven is identified in Amsterdam; mapped to parent port
+ROTTERDAM NECKARHAVE,NLRTM,Neckarhaven is identified in Rotterdam; local code is not a UN/LOCODE
+ROTTERDAM EXXONMOBI,NLRTM,ExxonMobil Rotterdam destination mapped to parent port
+AMSTERDAM AUSTRALIEH,NLAMS,Australiehaven is identified in Amsterdam; mapped to parent port
+AMSTERDAM AUSTRALIE,NLAMS,Australiehaven is identified in Amsterdam; mapped to parent port
+ROTTERDAM ST LAURENS,NLRTM,St Laurenshaven is identified in Rotterdam; local code is not a UN/LOCODE
+ROTTERDAM MERWEHAVEN,NLRTM,Merwehaven is identified in Rotterdam; local code is not a UN/LOCODE
+BOTLEK GEULHAVEN,NLRTM,Geulhaven is identified in Rotterdam port; mapped to parent port
+AMSTERDAM ZANZIBARHA,NLAMS,Zanzibarhaven is identified in Amsterdam; local code is not a UN/LOCODE
+AMSTERDAM WESTHAVEN,NLAMS,Westhaven is identified in Amsterdam; local code is not a UN/LOCODE
+AMSTERDAM SONTHAVEN,NLAMS,Sonthaven is identified in Amsterdam under NLAMS
+ROTTERDAM WERKHAVEN,NLRTM,Werkhaven is identified in Rotterdam; local code is not a UN/LOCODE
+BOTLEK NLBOT,NLBOT,Destination explicitly contains the official Botlek UN/LOCODE
+AMSTERDAM TEXASHAVEN,NLAMS,Texashaven is identified in Amsterdam; local code is not a UN/LOCODE
+AMSTERDAM PETROLEUMH,NLAMS,Petroleumhaven is identified in Amsterdam under NLAMS
+AMSTERDAM MERCURIUSH,NLAMS,Mercuriushaven is identified in Amsterdam; local code is not a UN/LOCODE
+AMSTERDAM HORNHAVEN,NLAMS,Hornhaven is identified in Amsterdam under NLAMS
+AMSTERDAM BOSPORUSH,NLAMS,Bosporushaven is identified in Amsterdam under NLAMS
+BOTLEK 2E WERKHAVEN,NLRTM,2e Werkhaven is identified in the Botlek area of Rotterdam; mapped to parent port
+BOTLEK CHEMIEHAVEN,NLRTM,Chemiehaven is identified in Rotterdam; local code is not a UN/LOCODE
+MAASHAVEN,NLRTM,Maashaven is identified in Rotterdam; local code MAASH is not a UN/LOCODE; mapped to parent port
+MERCURIUSHAVEN,NLAMS,Mercuriushaven is identified in Amsterdam; local code H3113 is not a UN/LOCODE; mapped to parent port
+CALANDKANAAL,NLRTM,Calandkanaal is identified within Rotterdam port; mapped to parent port
+WAALHAVEN 4,NLRTM,Waalhaven pier 4 is within Rotterdam port; mapped to parent port
+ROTTERDAM BOTLEK BO,NLBOT,Truncated Rotterdam Botlek destination; mapped to official Botlek UN/LOCODE
+
+AMS,NLAMS,Three-letter Amsterdam shorthand; vessel positions are consistent with Amsterdam port waters
+PASIR GUDANG,MYPGU,Destination matches the official UN/LOCODE name Pasir Gudang Johor
+ROTTERDAM BOTLEK,NLBOT,Destination identifies the official Botlek port in Rotterdam
+JOHOR PORT,MYPGU,Johor Port Berhad is located in Pasir Gudang; mapped to the official Pasir Gudang UN/LOCODE
+ANTWERPEN KANAALDOK,BEANR,Kanaaldok is part of the Port of Antwerp; mapped to the official Antwerpen UN/LOCODE
+ANTWERPEN MARSHALLDO,BEANR,Marshall Dock is within the Port of Antwerp; mapped to the official Antwerpen UN/LOCODE
+ANTWERPEN INDUSTRIED,BEANR,Industriedok is within the Port of Antwerp; mapped to the official Antwerpen UN/LOCODE
+ANTWERPEN BEVRIJDING,BEANR,Bevrijdingsdok is within the Port of Antwerp; mapped to the official Antwerpen UN/LOCODE
+AMAZONEHAVEN,NLRTM,Amazonehaven is within the Port of Rotterdam; mapped to the official Rotterdam UN/LOCODE

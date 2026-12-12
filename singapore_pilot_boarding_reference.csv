@@ -1,0 +1,7 @@
+code,name,latitude,longitude,purpose,source
+PEBGA,Pilot Eastern Boarding Ground A,1.225283,103.890783,"Vessels other than tankers arriving from east or west for eastern or western sector facilities and anchorages",MPA Port Marine Circular 14 of 2015
+PEBGB,Pilot Eastern Boarding Ground B,1.256800,103.949267,"Vessels arriving from west proceeding to eastern sector anchorages",MPA Port Marine Circular 14 of 2015
+PEBGC,Pilot Eastern Boarding Ground C,1.264750,103.963900,"Vessels arriving from east proceeding to eastern or western sector",MPA Port Marine Circular 14 of 2015
+PWBGA,Pilot Western Boarding Ground A,1.215100,103.601217,"Vessels arriving from the west",MPA Singapore Port Information 2024
+PWBGB,Pilot Western Boarding Ground B,1.200450,103.658017,"Chemical and gas carriers bound for ASSPU anchorage and western-side facilities",MPA Singapore Port Information 2024
+PJSB,East Johor Strait Boarding Ground,1.294167,104.106550,"Vessels arriving from east or west calling at Changi or Eastern Sector anchorages and East Johor Strait facilities",MPA Port Marine Circular 14 of 2015

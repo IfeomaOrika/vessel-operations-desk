@@ -3,3 +3,7 @@
 __pycache__/
 *.pyc
 *.db
+!demo/ais_demo.db
+*.before*
+*.phase4-backup
+.DS_Store
