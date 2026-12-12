@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vessel Operations Desk | Ifeoma Orika</title>
+<meta name="description" content="A vessel monitoring tool I built on live AIS data. It tracks ships across four regions, flags status changes and destination edits, and puts them in an exception queue an operations team can work through.">
+<meta property="og:title" content="Vessel Operations Desk">
+<meta property="og:description" content="A vessel monitoring tool I built on live AIS data. It tracks ships across four regions, flags status changes and destination edits, and puts them in an exception queue an operations team can work through.">
+<meta property="og:type" content="website">
+<meta name="color-scheme" content="light dark">
+<style>
+:root{--bg:#f6f6f4;--card:#fff;--text:#18181b;--muted:#5f6068;--line:#e4e4e0;--ring:rgba(0,0,0,.08);
+ --accent:#1f5fbf;--accent-soft:#e8effa;--good:#127a3a;--warn:#b7791f;--crit:#c53030;
+ --c1:#1f5fbf;--c2:#e0671f;--c3:#0f9b8e;--c4:#c99a06;--c5:#b23a48;--c6:#6b4fd8;--c7:#5f6068}
+@media (prefers-color-scheme:dark){:root{--bg:#111113;--card:#1a1a1d;--text:#ececec;--muted:#a1a1aa;--line:#2c2c30;--ring:rgba(255,255,255,.08);
+ --accent:#6ea2ff;--accent-soft:#1c2a44;--good:#4ccb7a;--warn:#e9b44c;--crit:#f07171;
+ --c1:#6ea2ff;--c2:#f0894a;--c3:#38c7b7;--c4:#e2b93b;--c5:#e0687a;--c6:#9d87f2;--c7:#9a9aa3}}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--text);font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:var(--accent)}
+.wrap{max-width:1140px;margin:0 auto;padding:28px 20px 60px}
+.eyebrow{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:34px;line-height:1.15;letter-spacing:-.02em;margin:8px 0 10px}
+.lede{font-size:17px;color:var(--muted);max-width:760px;margin:0}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:18px}
+.btn{display:inline-block;padding:8px 14px;border-radius:9px;border:1px solid var(--ring);background:var(--card);color:var(--text);text-decoration:none;font-size:14px;font-weight:500}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:#fff}
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin-top:14px}
+.chip{font-size:12px;padding:3px 9px;border-radius:99px;background:var(--accent-soft);color:var(--accent);font-weight:500}
+section{margin-top:38px}
+h2{font-size:21px;letter-spacing:-.01em;margin:0 0 4px}
+h3{font-size:16px;margin:0 0 6px}
+.note{font-size:13px;color:var(--muted);margin:0 0 14px}
+.card{background:var(--card);border:1px solid var(--ring);border-radius:14px;padding:20px}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:26px}
+.tile .k{font-size:12px;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.tile .v{font-size:30px;font-weight:650;letter-spacing:-.02em;margin:4px 0 2px;font-variant-numeric:tabular-nums}
+.tile .d{font-size:13px;color:var(--muted)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+table{width:100%;border-collapse:collapse;font-size:13.5px}
+th{text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--muted);font-weight:600;padding:8px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+td.n,th.n{text-align:right;font-variant-numeric:tabular-nums}
+tbody tr:hover{background:var(--accent-soft)}
+.scroll{max-height:460px;overflow:auto;border:1px solid var(--line);border-radius:10px}
+.scroll thead th{position:sticky;top:0;background:var(--card)}
+.controls{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+input[type=search],select{font:inherit;font-size:14px;padding:7px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--text)}
+.pill{display:inline-block;font-size:11.5px;padding:2px 8px;border-radius:99px;background:var(--line);white-space:nowrap}
+.pill.good{background:color-mix(in srgb,var(--good) 16%,transparent);color:var(--good)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.pill.crit{background:color-mix(in srgb,var(--crit) 16%,transparent);color:var(--crit)}
+.pill.acc{background:var(--accent-soft);color:var(--accent)}
+.bar-row{display:grid;grid-template-columns:150px 1fr 56px;gap:10px;align-items:center;font-size:13px;margin:5px 0}
+.bar-track{height:14px;background:var(--line);border-radius:4px;overflow:hidden}
+.bar-fill{height:100%;background:var(--accent);border-radius:4px}
+figure{margin:0}figure img{width:100%;border-radius:10px;border:1px solid var(--line);display:block}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+.flow{display:flex;flex-wrap:wrap;gap:8px;align-items:center;font-size:13.5px}
+.flow .step{background:var(--card);border:1px solid var(--ring);border-radius:10px;padding:10px 12px}
+.flow .step b{display:block;font-size:13px}.flow .step span{color:var(--muted);font-size:12.5px}
+.flow .arr{color:var(--muted)}
+.callout{border-left:3px solid var(--accent);padding:4px 0 4px 14px;margin:0}
+ul.tight{margin:6px 0 0;padding-left:18px}ul.tight li{margin:3px 0}
+footer{margin-top:56px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--muted)}
+footer .proj{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+footer .proj a{text-decoration:none}
+@media (max-width:820px){.tiles{grid-template-columns:repeat(2,1fr)}.grid2,.grid3{grid-template-columns:1fr}h1{font-size:27px}.bar-row{grid-template-columns:100px 1fr 48px}}
+</style>
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+</head>
+<body>
+<div class="wrap">
+<header>
+  <div class="eyebrow">Maritime operations · AIS monitoring</div>
+  <h1>Vessel Operations Desk</h1>
+  <p class="lede">A vessel monitoring tool I built on live AIS data. It tracks ships across four regions, flags status changes and destination edits, and puts them in an exception queue an operations team can work through.</p>
+  <div class="chips"><span class="chip">Python</span><span class="chip">Streamlit</span><span class="chip">SQLite</span><span class="chip">WebSockets</span><span class="chip">PyDeck</span><span class="chip">Open Waters AIS</span></div>
+  <div class="btns">
+    <a class="btn primary" href="https://github.com/IfeomaOrika/vessel-operations-desk">View the code on GitHub</a>
+    <a class="btn" href="https://github.com/IfeomaOrika">More projects</a>
+  </div>
+</header>
+
+<div class="tiles">
+  <div class="card tile"><div class="k">AIS observations</div><div class="v" id="t-obs">–</div><div class="d" id="t-cov"></div></div>
+  <div class="card tile"><div class="k">Vessels identified</div><div class="v" id="t-ves">–</div><div class="d">across 4 monitored regions</div></div>
+  <div class="card tile"><div class="k">Status events</div><div class="v" id="t-evt">–</div><div class="d">departures, moorings, anchorings</div></div>
+  <div class="card tile"><div class="k">Destination changes</div><div class="v" id="t-dst">–</div><div class="d">declared destination edits caught</div></div>
+</div>
+
+<section>
+  <h2>Vessel map</h2>
+  <p class="note" id="map-note">Last known position of each vessel seen in the final hours of the capture. Click a vessel for its details.</p>
+  <div class="controls" id="region-btns"></div>
+  <div class="card" style="padding:0;overflow:hidden"><div id="map" style="height:520px"></div></div>
+  <div class="controls" id="legend" style="margin-top:10px;font-size:13px;color:var(--muted)"></div>
+</section>
+
+<section>
+  <h2>Coverage by region</h2>
+  <p class="note">AIS coverage depends on which receivers feed Open Waters. Nigeria coverage is thin, and the table says so rather than hiding it.</p>
+  <div class="card" style="padding:6px 10px"><table><thead><tr><th>Region</th><th class="n">Observations</th><th class="n">Vessels</th><th class="n">Destination changes</th><th class="n">On map now</th></tr></thead><tbody id="region-table"></tbody></table></div>
+</section>
+
+<section>
+  <h2>Exception Centre</h2>
+  <p class="note">Navigation-status transitions detected from consecutive AIS reports. Each one is an AIS-derived event, not a confirmed operation.</p>
+  <div class="grid2" style="margin-bottom:16px">
+    <div class="card"><h3>Events by type</h3><div id="evt-bars"></div></div>
+    <div class="card"><h3>Events by region</h3><div id="evt-region-bars"></div></div>
+  </div>
+  <div class="controls">
+    <select id="evt-region"><option value="">All regions</option></select>
+    <select id="evt-type"><option value="">All event types</option></select>
+    <input type="search" id="evt-q" placeholder="Search vessel or MMSI">
+  </div>
+  <div class="scroll"><table><thead><tr><th>Observed (UTC)</th><th>Region</th><th>Vessel</th><th>Event</th><th>From → To</th><th class="n">Gap (min)</th><th>Confidence</th></tr></thead><tbody id="evt-table"></tbody></table></div>
+</section>
+
+<section>
+  <h2>Destination changes</h2>
+  <p class="note">When a vessel edits its declared destination mid-voyage. Useful for spotting re-routing, and for catching messy free-text destinations.</p>
+  <div class="controls"><select id="dst-region"><option value="">All regions</option></select><input type="search" id="dst-q" placeholder="Search vessel or port"></div>
+  <div class="scroll"><table><thead><tr><th>Observed (UTC)</th><th>Region</th><th>Vessel</th><th>Previous destination</th><th>New destination</th></tr></thead><tbody id="dst-table"></tbody></table></div>
+</section>
+
+<section>
+  <h2>The full app</h2>
+  <p class="note">This page is a snapshot. The working tool is a Streamlit app fed by two live collectors (HTTP and WebSocket) writing into SQLite.</p>
+  <div class="grid2"><figure><img src="img/fleet-overview.png" alt="Regional fleet overview and live vessel map" loading="lazy"><figcaption>Regional fleet overview and live vessel map</figcaption></figure><figure><img src="img/selected-vessel.png" alt="Selecting a vessel from the map" loading="lazy"><figcaption>Selecting a vessel from the map</figcaption></figure><figure><img src="img/vessel-profile.png" alt="Vessel profile with AIS particulars and position history" loading="lazy"><figcaption>Vessel profile with AIS particulars and position history</figcaption></figure><figure><img src="img/exception-centre.png" alt="Exception Centre: navigation-status events and data gaps" loading="lazy"><figcaption>Exception Centre: navigation-status events and data gaps</figcaption></figure></div>
+</section>
+
+<section class="grid2">
+  <div class="card">
+    <h3>How it works</h3>
+    <ul class="tight">
+      <li>Two collectors pull AIS position and static reports from Open Waters for Nigeria, Rotterdam, the Singapore Strait and the English Channel.</li>
+      <li>Reports are de-duplicated and stored in SQLite, with vessel particulars (name, IMO, call sign, type) kept separately.</li>
+      <li>An event register compares consecutive reports per vessel to flag departures, moorings, anchorings and other status changes, with a confidence label based on the time gap.</li>
+      <li>Destination edits are logged as their own events.</li>
+      <li>The Streamlit app turns this into a fleet overview, vessel search, profiles, movement maps and an exception queue.</li>
+    </ul>
+  </div>
+  <div class="card">
+    <h3>What the data can and can't tell you</h3>
+    <ul class="tight">
+      <li>AIS is self-reported. Names, destinations and ETAs can be missing, stale or wrong.</li>
+      <li>A movement line joins recorded positions. It is not a verified route.</li>
+      <li>A status change is an AIS-derived event, not a confirmed port call or incident.</li>
+      <li>This is a monitoring prototype, not a certified vessel traffic system.</li>
+      <li>Position data: Open Waters AIS, CC0-1.0. Map tiles © OpenStreetMap contributors, © CARTO.</li>
+    </ul>
+  </div>
+</section>
+
+<footer>
+  Built by <b>Ifeoma Orika</b>. I turn commercial, product, regulatory and trade data into decisions teams can act on.
+  <div class="proj">Other projects: <a href="https://ifeomaorika.github.io/flag-changes-after-sanctions/">Flag Hopping After Sanctions</a> <a href="https://ifeomaorika.github.io/west-african-port-intelligence/">West African Port Intelligence</a> <a href="https://ifeomaorika.github.io/nigerian-sector-intelligence/">Nigeria Sector Intelligence</a> <a href="https://ifeomaorika.github.io/what-sales-sees/">What Sales Sees</a> <a href="https://ifeomaorika.github.io/plait-external-intent/">Plait External Intent</a> <a href="https://ifeomaorika.github.io/plait-revenue-warehouse/">Plait Revenue Warehouse</a> <a href="https://ifeomaorika.github.io/plait-deal-execution/">Plait Deal Execution</a></div>
+</footer>
+</div>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+<script>
+const fmt=n=>Number(n).toLocaleString('en-GB');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const css=v=>getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+const CAT=[['Under way','Under way using engine','--c1'],['At anchor','At anchor','--c4'],['Moored','Moored','--c3'],['Fishing','Engaged in fishing','--c2'],['Sailing','Under way sailing','--c6'],['Other / not defined',null,'--c7']];
+function cat(nav){for(const c of CAT){if(c[1]===nav)return c}return CAT[CAT.length-1]}
+const VIEWS={'Rotterdam':[[51.85,4.2],10],'Singapore Strait':[[1.22,103.85],10],'English Channel':[[50.6,-0.5],7],'Nigeria':[[5.4,4.2],7]};
+function bars(el,rows,color){const max=Math.max(...rows.map(r=>r[1]));el.innerHTML=rows.map(([k,v])=>`<div class="bar-row"><span>${esc(k)}</span><div class="bar-track"><div class="bar-fill" style="width:${v/max*100}%;${color?'background:'+color:''}"></div></div><span style="text-align:right">${fmt(v)}</span></div>`).join('')}
+const ts=s=>(s||'').replace('T',' ').slice(0,16);
+fetch('data.json').then(r=>r.json()).then(d=>{
+  const T=d.totals;
+  document.getElementById('t-obs').textContent=fmt(T.observations);
+  document.getElementById('t-ves').textContent=fmt(T.vessels);
+  document.getElementById('t-evt').textContent=fmt(T.events);
+  document.getElementById('t-dst').textContent=fmt(T.destination_changes);
+  document.getElementById('t-cov').textContent=`${d.coverage.first} to ${d.coverage.last.slice(0,10)}`;
+  document.getElementById('map-note').textContent=`Last known position of ${fmt(d.positions.length)} vessels seen in the ${d.window_hours} hours before ${d.coverage.last}. Click a vessel for its details. Snapshot exported ${d.generated_at}.`;
+  // region table
+  const R=d.regions, names=Object.keys(R).sort((a,b)=>R[b].observations-R[a].observations);
+  document.getElementById('region-table').innerHTML=names.map(k=>`<tr><td>${esc(k)}</td><td class="n">${fmt(R[k].observations)}</td><td class="n">${fmt(R[k].vessels)}</td><td class="n">${fmt(R[k].destination_changes)}</td><td class="n">${fmt(R[k].on_map)}</td></tr>`).join('');
+  // map
+  const map=L.map('map',{preferCanvas:true,worldCopyJump:true});
+  const dark=matchMedia('(prefers-color-scheme: dark)').matches;
+  L.tileLayer(`https://{s}.basemaps.cartocdn.com/${dark?'dark_all':'light_all'}/{z}/{x}/{y}{r}.png`,{attribution:'&copy; OpenStreetMap contributors &copy; CARTO',maxZoom:18}).addTo(map);
+  d.positions.forEach(p=>{const c=cat(p.nav);L.circleMarker([p.lat,p.lon],{radius:4.5,weight:1,color:css(c[2]),fillColor:css(c[2]),fillOpacity:.75})
+    .bindPopup(`<b>${esc(p.name||'Unnamed vessel')}</b><br>MMSI ${esc(p.mmsi)}${p.imo?' · IMO '+esc(p.imo):''}<br>${esc(p.nav)}${p.sog!=null?' · '+p.sog+' kn':''}<br>${p.dest?'Destination: '+esc(p.dest)+'<br>':''}${p.type?esc(p.type)+'<br>':''}<span style="color:#888">${esc(p.t)} · ${esc(p.region)}</span>`).addTo(map)});
+  const btns=document.getElementById('region-btns');
+  const show=k=>{map.setView(...VIEWS[k]);[...btns.children].forEach(b=>b.classList.toggle('primary',b.dataset.k===k))};
+  ['Rotterdam','Singapore Strait','English Channel','Nigeria'].filter(k=>R[k]).forEach(k=>{const b=document.createElement('button');b.className='btn';b.dataset.k=k;b.textContent=k;b.onclick=()=>show(k);btns.appendChild(b)});
+  show('Rotterdam');
+  document.getElementById('legend').innerHTML=CAT.map(c=>`<span><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:${css(c[2])};margin-right:5px"></span>${c[0]}</span>`).join('');
+  // events
+  const byType={},byReg={};d.event_counts.forEach(e=>{byType[e.event_type]=(byType[e.event_type]||0)+e.n;byReg[e.region]=(byReg[e.region]||0)+e.n});
+  bars(document.getElementById('evt-bars'),Object.entries(byType).sort((a,b)=>b[1]-a[1]));
+  bars(document.getElementById('evt-region-bars'),Object.entries(byReg).sort((a,b)=>b[1]-a[1]),css('--c3'));
+  const fill=(id,vals)=>{const s=document.getElementById(id);vals.forEach(v=>{const o=document.createElement('option');o.value=o.textContent=v;s.appendChild(o)})};
+  fill('evt-region',[...new Set(d.events.map(e=>e.region))].sort());fill('evt-type',Object.keys(byType).sort());
+  fill('dst-region',[...new Set(d.destination_changes.map(e=>e.region))].sort());
+  const conf=c=>c&&c.startsWith('High')?'good':c&&c.startsWith('Low')?'crit':'warn';
+  function drawE(){const r=evtRegion.value,t=evtType.value,q=evtQ.value.toLowerCase();
+    document.getElementById('evt-table').innerHTML=d.events.filter(e=>(!r||e.region===r)&&(!t||e.event_type===t)&&(!q||(e.vessel_name||'').toLowerCase().includes(q)||e.mmsi.includes(q))).map(e=>`<tr><td>${ts(e.observed_at)}</td><td>${esc(e.region)}</td><td>${esc(e.vessel_name||e.mmsi)}</td><td>${esc(e.event_type)}</td><td>${esc(e.previous_status_label)} → ${esc(e.current_status_label)}</td><td class="n">${e.interval_minutes??''}</td><td><span class="pill ${conf(e.confidence_label)}">${esc(e.confidence_label||'')}</span></td></tr>`).join('')}
+  function drawD(){const r=dstRegion.value,q=dstQ.value.toLowerCase();
+    document.getElementById('dst-table').innerHTML=d.destination_changes.filter(e=>(!r||e.region===r)&&(!q||[e.vessel_name,e.mmsi,e.previous_destination,e.new_destination].join(' ').toLowerCase().includes(q))).map(e=>`<tr><td>${ts(e.observed_at)}</td><td>${esc(e.region)}</td><td>${esc(e.vessel_name||e.mmsi)}</td><td>${esc(e.previous_destination)}</td><td>${esc(e.new_destination)}</td></tr>`).join('')}
+  const evtRegion=document.getElementById('evt-region'),evtType=document.getElementById('evt-type'),evtQ=document.getElementById('evt-q'),dstRegion=document.getElementById('dst-region'),dstQ=document.getElementById('dst-q');
+  [evtRegion,evtType,evtQ].forEach(x=>x.oninput=drawE);[dstRegion,dstQ].forEach(x=>x.oninput=drawD);drawE();drawD();
+}).catch(e=>{document.getElementById('map-note').textContent='Could not load data.json. Open this page through GitHub Pages or a local server, not by double-clicking the file.'});
+</script>
+</body>
+</html>
